@@ -62,6 +62,18 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.4** — Community feed update (2026-10-19): 3 new XSS vectors
+  (`<details>` ontoggle with `atob` bracket-notation payload — no quotes,
+  parens, commas or banned keywords, Intigriti May 2026 SCA challenge;
+  obscure-event-handler vector `<!--><h2 onpointermove>` that slips past
+  filters stripping only onload/onerror/onclick, Synack SAP Concur writeup;
+  CSS backslash-escape `@\69mport` keyword obfuscation, Wiz CVE-2026-28348
+  bleach writeup). No new SQLi probes, SSTI fingerprints, or WAF transforms
+  this week: Claroty JSON-bypass and PortSwigger XML-encoding techniques are
+  already covered by existing transforms, edge-vs-origin normalization tricks
+  are path-level (not param probes), and no new CVE met the version-range +
+  reliable-fingerprint bar (skipped PeopleSoft CVE-2026-35273, Tactical RMM
+  CVE-2025-69516 — no verified banner fingerprints).
 - **1.2.3** — Community feed update (2026-10-12): 3 new XSS vectors (missing
   `javascript:` URI classics: anchor `href`, iframe `src`, form `action`),
   3 new SSTI engine fingerprints (FreeMarker `[=]` alt delimiter, Razor
