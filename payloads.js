@@ -188,9 +188,25 @@ const XSS_PROBES = [
   { name: "html-iframe-src", t: '<iframe src="javascript:{C}">', kinds: ["tag"] },
   // javascript: URI in form action — fires on submit via the Go button.
   { name: "html-form-action", t: '<form action="javascript:{C}"><input type=submit value=go>', kinds: ["tag"] },
+  // --- community additions 2026-10-19 (web-indexed writeup roundup) ---
+  // <details> ontoggle with atob bracket-notation payload — no quotes,
+  // parens, commas, dots, or banned keywords; top aliases window and
+  // atob decodes the base64'd sink (Intigriti May 2026 SCA challenge
+  // writeup: <details open ontoggle=top[atob`YWxlcnQ=`]`1`>).
+  { name: "html-details-atob", t: "<details open ontoggle=top[atob`{C}`]>", kinds: ["tag"] },
+  // Obscure event handler (onpointermove) + comment-injection prefix —
+  // filters that strip onload/onerror/onclick miss uncommon handlers
+  // (Synack SAP Concur stored-XSS writeup, Aug 2026: Akamai WAF bypassed
+  // with ?<!><!-><h2 onpointermove=...>).
+  { name: "html-obscure-event", t: "<!--><h2 onpointermove={C}>x</h2>", kinds: ["tag"] },
+  // CSS backslash-escape keyword obfuscation: sanitizers that strip
+  // backslashes before the keyword check miss \69 = "i" per CSS 4.3.7
+  // escapes (Wiz CVE-2026-28348 bleach writeup, Oct 2026); same family
+  // as the \65xpression() IE variant.
+  { name: "css-backslash-import", t: "<style>@\\69mport '{C}'</style>", kinds: ["tag"] },
 ];
 
-const XSS_LEVEL_CUTOFF = { 1: 16, 2: 20, 3: 35 };
+const XSS_LEVEL_CUTOFF = { 1: 16, 2: 20, 3: 38 };
 
 /* ------------------------------------------------------------------ */
 /* SSTI — distinctive-math probes (detection only)                     */
