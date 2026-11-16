@@ -62,6 +62,17 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.5** — Community feed update (2026-11-16): 2 new XSS vectors + 1 new
+  WAF-evasion transform (PortSwigger tag-name JS reconstruction — `localName`
+  pulls the payload out of the tag name into `onfocus`, Aug 25 2026 research;
+  `oncontentvisibilityautostatechange` self-firing handler from the PortSwigger
+  XSS cheat sheet's no-interaction list; Unicode-normalization quote encoding
+  — fullwidth `'`/`"` that NFKC backends normalize back, AppCheck/BWAFSQLi).
+  No new SQLi base probes, SSTI fingerprints, or CVE entries this week: Craft
+  CMS CVE-2026-123488 and the SuiteCRM batch still have no reliable
+  banner/body fingerprint, and Revive Adserver CVE-2026-107662 is
+  authenticated blind SQLi with no verified unauthenticated version
+  disclosure.
 - **1.2.4** — Community feed update (2026-10-19): 3 new XSS vectors
   (`<details>` ontoggle with `atob` bracket-notation payload — no quotes,
   parens, commas or banned keywords, Intigriti May 2026 SCA challenge;
