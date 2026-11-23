@@ -85,6 +85,22 @@ const CVE_DB = [
     detail: "jQuery before 3.5.0 has known XSS CVEs via HTML parsing. Upgrade to 3.5.0+.",
   },
   {
+    // community 2026-11-23: DOMPurify prototype-pollution sanitizer bypass
+    // (Snyk/NVD + trace37 writeup). Affected 3.0.1–3.3.3, fixed in 3.4.0
+    // (GHSA-v9jr-rg53-9pgp, CVSS 6.9 Medium). Fingerprinted from the version
+    // in the CDN script URL in the page body — same pattern as the jQuery
+    // entry above. Needs a separate prototype-pollution primitive to
+    // exploit; the finding flags the vulnerable version, not exploitability.
+    id: "CVE-2026-41238", severity: "MEDIUM", title: "Vulnerable DOMPurify (< 3.4.0, prototype-pollution XSS bypass)",
+    test: (h, body) => {
+      const m = /dompurify[\/-](\d+\.\d+\.\d+)/i.exec(body || "");
+      const v = m && m[1];
+      return v && vercmp(v, "3.0.1") >= 0 && vercmp(v, "3.4.0") < 0
+        ? { evidence: `Page loads DOMPurify ${v} — vulnerable to CVE-2026-41238 (fixed in 3.4.0)` } : null;
+    },
+    detail: "DOMPurify 3.0.1–3.3.3 with default config can be bypassed when a prototype-pollution primitive exists elsewhere in the app (polluted tagNameCheck/attributeNameCheck regexes let event handlers through sanitization). Upgrade to 3.4.0+.",
+  },
+  {
     id: "OUTDATED-WP", severity: "MEDIUM", title: "Outdated WordPress",
     test: (h, body) => {
       const m = /<meta[^>]+name=["']generator["'][^>]+content=["']WordPress (\d+\.\d+(?:\.\d+)?)/i.exec(body || "");
