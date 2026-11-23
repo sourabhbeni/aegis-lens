@@ -62,6 +62,20 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.6** — Community feed update (2026-11-23): 4 new XSS vectors
+  ("context-switching machine gun" mXSS parser-state chain, frankhacks Sep
+  2026; `<video onloadstart>` self-firing media handler and ES6 module
+  `import('data:...')` script execution, 2026 XSS cheatsheet roundup;
+  minus-operator JS-string breakout `'-...-'` for semicolon-blocking
+  filters, Root-Me writeup Nov 18 2026), 1 new SQLi boolean-blind pair
+  (column-existence oracle — real vs nonsense column, mll.sh), 1 new CVE
+  entry (DOMPurify CVE-2026-41238, 3.0.1–3.3.3, fingerprinted from the CDN
+  version string in the page body). No new SSTI fingerprints or WAF
+  transforms this week: XML-entity WAF bypasses are already covered by the
+  xmlentities transforms; blob: URL iframe/object payloads can't be authored
+  as literal URLs; ModSecurity CVE-2026-104269, ERPNext CVE-2026-134372,
+  Solidres CVE-2026-129424 and the SuiteCRM batch have no reliable
+  unauthenticated banner/body fingerprint.
 - **1.2.5** — Community feed update (2026-11-16): 2 new XSS vectors + 1 new
   WAF-evasion transform (PortSwigger tag-name JS reconstruction — `localName`
   pulls the payload out of the tag name into `onfocus`, Aug 25 2026 research;
