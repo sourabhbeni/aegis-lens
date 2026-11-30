@@ -62,6 +62,19 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.7** — Community feed update (2026-11-30): 3 new XSS vectors + 1 new
+  WAF-evasion transform (PortSwigger tag-name research, Aug 25 2026 — three
+  more retrieval/sink rotations of the tag-name carrier: `location=localName`
+  javascript: navigation, `getAttributeNode('onfocus')` retrieval, and the
+  `part`-attribute array → `Function`/`eval` sink; Ghost Bits / Cast Attack
+  transform — Java char-to-byte narrowing rebuilds U+0127/U+0122/U+01xx
+  Unicode into `'`/`"`/ASCII keywords past WAFs, Black Hat Asia 2026). No new
+  SQLi base probes, SSTI fingerprints, or CVE entries this week: SeqSQLi /
+  WAFFLED are academic with no concrete param-level payloads; Thymeleaf
+  CVE-2026-40478, Odoo CVE-2026-130028/130029, UWAS CVE-2026-136241 and
+  mssql-mcp CVE-2026-63129 have no reliable unauthenticated banner/body
+  fingerprint; the PortSwigger `selectedcontent` clone vector is patched in
+  Chrome 153 so it cannot execute in the extension's browser.
 - **1.2.6** — Community feed update (2026-11-23): 4 new XSS vectors
   ("context-switching machine gun" mXSS parser-state chain, frankhacks Sep
   2026; `<video onloadstart>` self-firing media handler and ES6 module
