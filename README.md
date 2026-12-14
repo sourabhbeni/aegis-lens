@@ -62,6 +62,21 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.8** — Community feed update (2026-12-14): 3 new XSS vectors, all
+  from PortSwigger Research "HyperText Mischief Language" (Dec 2 2026,
+  HTML-sanitizer bypasses): marker processing-instruction mXSS
+  (`<template for>` streaming into a `<?marker?>` inside MathML, where
+  `<style>` stops being raw text), AntiSamy conditional-comment close
+  (`[if IE]` stripping glues dashes into the browser-recognized `--!>`
+  comment end), and dangling-textarea breakout (`</textarea>` hidden in an
+  img title, freed when a sanitizer serializes `<textarea/>`). No new SQLi
+  base probes, SSTI fingerprints, WAF transforms, or CVE entries this week:
+  Ghost Bits and the SunEditor namespaced-tag vector are already in the
+  library; the Dec 11 Content-Type/JSON WAF trick is request-level (the
+  value-level `jsonwrap` transform already covers this engine's surface);
+  SQLSnoop is credential interception, beyond detection; Craft CMS
+  CVE-2026-149920, HAXcms CVE-2026-145575 and e107 CVE-2026-97382 have no
+  reliable unauthenticated banner/body fingerprint.
 - **1.2.7** — Community feed update (2026-11-30): 3 new XSS vectors + 1 new
   WAF-evasion transform (PortSwigger tag-name research, Aug 25 2026 — three
   more retrieval/sink rotations of the tag-name carrier: `location=localName`
