@@ -62,6 +62,10 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.9** — Community feed update (2026-12-21): 1 new SQLi error probe,
+  gb18030 lead-byte quote (`%81%27`, PHP CVE-2026-151070 writeup) for
+  multibyte-charset sanitizers. PHP CVE banner entry skipped (version
+  range/fingerprint not verified enough to add safely).
 - **1.2.8** — Community feed update (2026-12-14): 3 new XSS vectors, all
   from PortSwigger Research "HyperText Mischief Language" (Dec 2 2026,
   HTML-sanitizer bypasses): marker processing-instruction mXSS
