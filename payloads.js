@@ -20,6 +20,10 @@ const ERROR_PROBES = [
   // fingerprinting notes, Oct 2026) — if a decoder runs twice before the
   // sink, %2527 becomes ' and reopens the string → syntax error signature.
   "%2527",
+  // community 2026-12-21: gb18030 lead-byte quote (PHP CVE-2026-151070
+  // writeup, Dec 17 2026) — 0x81 lead byte can swallow the escaping
+  // backslash in multibyte-charset sanitizers, leaving ' live → syntax error.
+  "%81%27",
 ];
 
 const BOOLEAN_PAIRS = [
