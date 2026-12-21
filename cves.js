@@ -101,6 +101,31 @@ const CVE_DB = [
     detail: "DOMPurify 3.0.1–3.3.3 with default config can be bypassed when a prototype-pollution primitive exists elsewhere in the app (polluted tagNameCheck/attributeNameCheck regexes let event handlers through sanitization). Upgrade to 3.4.0+.",
   },
   {
+    // community 2026-12-21: PHP mysqlnd gb18030 escaping bypass
+    // (GHSA-2pc2-jj6q-5rph, CVSS 4.0 9.3 Critical; Ubuntu/SUSE/Zend
+    // advisories agree). Affected: PHP before 8.2.37, 8.3.* before
+    // 8.3.38, 8.4.* before 8.4.29, 8.5.* before 8.5.14, 8.6.* before
+    // 8.6.1 (defect since gb18030 support in 5.6.0). Fingerprinted
+    // from X-Powered-By PHP version — same pattern as EOL-PHP above.
+    // Caveat: exploitable only on a gb18030 mysqlnd connection using
+    // mysqli_real_escape_string()/PDO::quote()/emulated prepares;
+    // the banner alone cannot confirm that, so this flags the
+    // vulnerable version, not confirmed exploitability.
+    id: "CVE-2026-151070", severity: "CRITICAL", title: "PHP mysqlnd gb18030 SQLi escaping bypass",
+    test: (h) => {
+      const m = /php\/(\d+\.\d+\.\d+)/i.exec(h["x-powered-by"] || "");
+      if (!m) return null;
+      const v = m[1];
+      const fixed = { "8.2": "8.2.37", "8.3": "8.3.38", "8.4": "8.4.29", "8.5": "8.5.14", "8.6": "8.6.1" };
+      const branch = v.split(".").slice(0, 2).join(".");
+      const affected = vercmp(v, "5.6.0") >= 0 &&
+        (vercmp(v, "8.2.0") < 0 || (fixed[branch] && vercmp(v, fixed[branch]) < 0));
+      return affected
+        ? { evidence: `X-Powered-By: PHP/${v} — in CVE-2026-151070 range (fixed in 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1); exploitable only via gb18030 mysqlnd connection` } : null;
+    },
+    detail: "PHP mysqlnd does not escape an incomplete gb18030 lead byte, so MySQL can absorb the backslash before a quote and break out of the string literal (mysqli_real_escape_string/PDO::quote/emulated prepares on a gb18030 connection only; server-side prepares and other charsets unaffected). Upgrade to 8.2.37/8.3.38/8.4.29/8.5.14/8.6.1, or switch connection charset to utf8mb4.",
+  },
+  {
     id: "OUTDATED-WP", severity: "MEDIUM", title: "Outdated WordPress",
     test: (h, body) => {
       const m = /<meta[^>]+name=["']generator["'][^>]+content=["']WordPress (\d+\.\d+(?:\.\d+)?)/i.exec(body || "");
