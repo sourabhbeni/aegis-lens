@@ -62,6 +62,11 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.10** — Added CVE-2026-151070 banner check (2026-12-21): PHP
+  mysqlnd gb18030 SQLi escaping bypass (GHSA-2pc2-jj6q-5rph, CVSS 9.3),
+  fingerprinted from X-Powered-By PHP version; affected before
+  8.2.37/8.3.38/8.4.29/8.5.14/8.6.1, exploitable only on a gb18030
+  mysqlnd connection (caveat noted in the finding).
 - **1.2.9** — Community feed update (2026-12-21): 1 new SQLi error probe,
   gb18030 lead-byte quote (`%81%27`, PHP CVE-2026-151070 writeup) for
   multibyte-charset sanitizers. PHP CVE banner entry skipped (version
