@@ -62,6 +62,17 @@ MIT — built for learning and authorized testing.
 
 ## Changelog
 
+- **1.2.11** — Community feed update (2026-12-28): 2 new XSS vectors
+  (tagged-template `javascript:prompt\`...\`` URI with no call parentheses,
+  Synack DOM-XSS filter-bypass writeup Nov 10 2026; parenthesis-free
+  `Event.prototype.toString` swap + `onpageshow=alert` SVG vector,
+  PortSwigger Research "XSS golfing with AI" Dec 22 2026), 1 new SQLi
+  boolean-blind pair (SQL hex-literal oracle `0x61=0x61`/`0x61=0x62`,
+  UBIKA WAAP Gateway CVE-2026-149359 hex-literal decoding gap). No new
+  SSTI fingerprints, WAF transforms, or CVE entries this week: the WAAP
+  issue is a WAF-product decoding gap with no target banner fingerprint,
+  and recent WordPress plugin CVEs lacked a reliable version range +
+  fingerprint.
 - **1.2.10** — Added CVE-2026-151070 banner check (2026-12-21): PHP
   mysqlnd gb18030 SQLi escaping bypass (GHSA-2pc2-jj6q-5rph, CVSS 9.3),
   fingerprinted from X-Powered-By PHP version; affected before
